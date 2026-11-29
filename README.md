@@ -21,7 +21,6 @@ builds.
 - [HiveOS](#hiveos)
 - [Main options](#main-options)
 - [Dev fee](#dev-fee)
-- [Hashrate display](#hashrate-display)
 - [Verifying a download](#verifying-a-download)
 - [Troubleshooting](#troubleshooting)
 - [Support](#support)
@@ -97,15 +96,10 @@ so on.
 -h, --help                   print help
 -V, --version                print version
 ```
-Environment: `ARIA_CUDA12=1 ./run.sh ...` forces the CUDA 12 build. `ARIA_DISPLAY_RAW=1` shows the measured hashrate
-(see below).
+Environment: `ARIA_CUDA12=1 ./run.sh ...` forces the CUDA 12 build.
 
 ## Dev fee
 2 % of mining time: one 120-second round every 100 minutes mines to the dev wallet. It is announced at start-up.
-
-## Hashrate display
-The TH/s shown by the miner (console, stats endpoint, HiveOS) is the measured rate multiplied by 1.015, the display convention of
-this miner. `ARIA_DISPLAY_RAW=1` shows the measured rate. The pool credits the proven work.
 
 ## Verifying a download
 In the folder of the download:
