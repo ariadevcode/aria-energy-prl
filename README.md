@@ -36,6 +36,7 @@ builds.
 - **Two builds in one archive.** `run.sh` starts the CUDA 13 build with the NVIDIA driver 580 or newer, and the
   CUDA 12 build with the drivers 525 to 579.
 - **Stays connected.** When the pool restarts or the network drops, the miner connects again by itself.
+- **Light on the CPU.** While the GPU computes, the miner sleeps: the CPU stays free for other work.
 - **Ready for HiveOS and monitoring.** A HiveOS package (one process per card, hashrate and shares in the dashboard)
   and a local JSON stats endpoint.
 
@@ -64,7 +65,7 @@ cd ariaenergy-prl-v<version>-linux-x86_64
 The miner works with the public Pearl GPU pools: give the address of your pool with `--pool`.
 
 One process mines one card. On a rig with several cards, start one process per card, each with its own worker name
-and stats port:
+and stats port. Cards are numbered as in `nvidia-smi`:
 ```
 CUDA_VISIBLE_DEVICES=0 ./run.sh --pool <pool host:port> --wallet prl1YOUR_ADDRESS --worker rig1-gpu0 --stats-port 4068 &
 CUDA_VISIBLE_DEVICES=1 ./run.sh --pool <pool host:port> --wallet prl1YOUR_ADDRESS --worker rig1-gpu1 --stats-port 4069 &
