@@ -36,6 +36,8 @@ HiveOS builds.
 - **Two builds in one archive.** `run.sh` (`run.bat` on Windows) starts the CUDA 13 build with the NVIDIA driver 580
   or newer, and the CUDA 12 build with the drivers 525 to 579 (528 to 579 on Windows).
 - **Stays connected.** When the pool restarts or the network drops, the miner connects again by itself.
+- **Compressed shares.** With the pools that announce it at login, shares are sent compressed (gzip): far less
+  network traffic. The other pools receive them as before. Nothing to set (from 2.0.4).
 - **Light on the CPU.** While the GPU computes, the miner sleeps: the CPU stays free for other work.
 - **Ready for HiveOS and monitoring.** A HiveOS package (one process per card, hashrate and shares in the dashboard)
   and a local JSON stats endpoint.
@@ -101,7 +103,7 @@ so on.
     --password <password>    stratum password (default: x)
     --stats-port <port>      JSON stats endpoint on 127.0.0.1:<port> (hashrate, accepted, rejected, uptime)
     --color <mode>           auto (default: colours and timestamps on a terminal only), always, never
-    --gpu-coffset <MHz>      core clock offset applied through NVML (needs root; not available on Windows), restored on exit
+    --gpu-coffset <MHz>      core clock offset applied through NVML (needs root, not available on Windows), restored on exit
     --gpu-plimit <W>         power limit applied through NVML (needs root, administrator on Windows), restored on exit
 -h, --help                   print help
 -V, --version                print version
@@ -130,7 +132,7 @@ repository or from the AriaPool Pearl page.
 - **"share mismatch".** A share found on the GPU failed the CPU check and the miner stopped. This usually comes from
   an overclock that is too high: lower the core clock offset.
 - **"GPU tuning failed".** `--gpu-coffset` and `--gpu-plimit` need root on the rig itself (on Windows: run the miner
-  as administrator; `--gpu-coffset` is not available there). Most containers cannot change GPU settings: set them on the host, or leave these options out.
+  as administrator, `--gpu-coffset` is not available there). Most containers cannot change GPU settings: set them on the host, or leave these options out.
 
 ## Support
 - [Aria DevCode Discord](https://discord.gg/7M966hHqfQ)
